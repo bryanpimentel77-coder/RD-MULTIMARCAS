@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Avaliações - RD MULTIMARCAS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <h1>RD MULTIMARCAS</h1>
+  </div>
+
+  <div style="margin-left:auto;">
+    <button onclick="window.location.href='index.html'"
+      style="background:none;border:none;cursor:pointer;font-size:1.7rem;color:#00c7f9;">
+      <i class="fa-solid fa-house"></i>
+    </button>
+  </div>
+</header>
+
+<main style="min-height: calc(100vh - 140px); padding:40px 20px;">
+
+  <section class="avaliacoes-wrapper">
+
+    <div class="avaliacao-card">
+      <img src="./image/Captura de tela 2026-02-02 235043.png" onclick="abrirImagem(this.src)">
+      <div class="avaliacao-info">
+        <i class="fa-solid fa-user"></i>
+        <strong>Matheus</strong>
+        <div class="estrelas">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="avaliacao-card">
+      <img src="./image/Captura de tela 2026-02-02 235014.png" onclick="abrirImagem(this.src)">
+      <div class="avaliacao-info">
+        <i class="fa-solid fa-user"></i>
+        <strong>Arthur</strong>
+        <div class="estrelas">★★★★★</div>
+      </div>
+    </div>
+
+    <div class="avaliacao-card">
+      <img src="./image/Captura de tela 2026-02-02 235034.png" onclick="abrirImagem(this.src)">
+      <div class="avaliacao-info">
+        <i class="fa-solid fa-user"></i>
+        <strong>Pyetro</strong>
+        <div class="estrelas">★★★★☆</div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <hr>
+  <p>Siga a RD Multimarcas</p>
+  <div class="socials">
+    <a href="https://wa.me/5511939449778" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://instagram.com/rd.multimarcas_oficial" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://tiktok.com/@rd.multimarcass" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+  </div>
+  <span>© 2026 RD Multimarcas</span>
+</footer>
+
+<!-- MODAL -->
+<div id="modalImagem" class="modal">
+  <span class="modal-close" onclick="fecharImagem()">×</span>
+  <img id="imagemExpandida">
+</div>
+
+<script>
+function abrirImagem(src) {
+  document.getElementById("imagemExpandida").src = src;
+  document.getElementById("modalImagem").style.display = "flex";
+}
+
+function fecharImagem() {
+  document.getElementById("modalImagem").style.display = "none";
+}
+</script>
+
+</body>
+</html>

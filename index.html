@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>RD MULTIMARCAS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <h1>RD MULTIMARCAS</h1>
+    <div class="logo-card">
+      <img src="./image/WhatsApp Image 2026-01-27 at 15.30.27.jpeg" alt="Logo RD Multimarcas">
+    </div>
+  </div>
+  <nav>
+  <a href="#produtos">Produtos</a>
+  <a href="#carrinho" id="cartIcon">
+    <i class="fa-solid fa-cart-shopping"></i> <span id="cartCount">0</span>
+  </a>
+  <a href="sobre.html">Sobre Nós</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Estilo, qualidade e preço justo</h2>
+  <div class="hero-buttons">
+  <button onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
+  <button onclick="window.location.href='avaliacoes.html'">Avaliações</button>
+  <button onclick="window.location.href='sobre.html'">Sobre Nós</button>
+</div>
+
+</section>
+
+<main>
+<section id="produtos" class="produtos-wrapper">
+  <button class="arrow" onclick="scrollProdutos(-1)">❮</button>
+  <div class="produtos" id="listaProdutos">
+    <!-- Cards de produtos -->
+    <div class="card" onclick="abrirModalProduto('Camiseta Puma BMW Motorsport',49.90)">
+      <img src="./image/B,W.jpeg" alt="Camiseta Puma BMW Motorsport">
+      <h3>Camiseta Puma BMW Motorsport</h3>
+      <p class="preco">R$ 49,90</p>
+    </div>
+    <div class="card" onclick="abrirModalProduto('Camiseta Dri Fit Azul',59.90)">
+      <img src="./image/DRI FIT A.jpeg" alt="Camiseta Dri Fit Azul">
+      <h3>Camiseta Dri Fit Azul</h3>
+      <p class="preco">R$ 59,90</p>
+    </div>
+    <div class="card" onclick="abrirModalProduto('Camiseta Dri Fit Preta',69.90)">
+      <img src="./image/DRI FIT P.jpeg" alt="Camiseta Dri Fit Preta">
+      <h3>Camiseta Dri Fit Preta</h3>
+      <p class="preco">R$ 69,90</p>
+    </div>
+    <div class="card" onclick="abrirModalProduto('Camiseta Puma Logo',49.90)">
+      <img src="./image/PUMA B.jpeg" alt="Camiseta Puma Logo">
+      <h3>Camiseta Puma Logo</h3>
+      <p class="preco">R$ 49,90</p>
+    </div>
+    <div class="card" onclick="abrirModalProduto('Camiseta Puma Branca',49.90)">
+      <img src="./image/PUMA P.jpeg" alt="Camiseta Puma Branca">
+      <h3>Camiseta Puma Branca</h3>
+      <p class="preco">R$ 49,90</p>
+    </div>
+    <div class="card" onclick="abrirModalProduto('Camiseta TN',49.90)">
+      <img src="./image/TN.jpeg" alt="Camiseta TN">
+      <h3>Camiseta TN</h3>
+      <p class="preco">R$ 49,90</p>
+    </div>
+    <div class="card" onclick="abrirModalProduto('Camiseta World',69.90)">
+      <img src="./image/WORLD.jpeg" alt="Camiseta World Tour">
+      <h3>Camiseta World Tour</h3>
+      <p class="preco">R$ 69,90</p>
+    </div>
+    <div class="card" onclick="abrirModalProduto('Camiseta Zara Listrada',59.90)">
+      <img src="./image/ZARAA.jpeg" alt="Camiseta Zara Listrada">
+      <h3>Camiseta Zara Listrada</h3>
+      <p class="preco">R$ 59,90</p>
+    </div>
+  </div>
+  <button class="arrow" onclick="scrollProdutos(1)">❯</button>
+</section>
+
+<section id="carrinho" class="carrinho">
+  <h2><i class="fa-solid fa-cart-shopping"></i> Carrinho</h2>
+  <ul id="listaCarrinho"></ul>
+  <p id="total"></p>
+  <button class="pagar" onclick="abrirPix()">
+    <i class="fa-brands fa-pix"></i> Finalizar Pagamento
+  </button>
+</section>
+</main>
+
+<!-- MODAIS -->
+<div id="modalProduto" class="modal">
+  <div class="modal-content">
+    <h3 id="modalNomeProduto"></h3>
+    <p id="modalPrecoProduto"></p>
+    <div class="tamanhos">
+      <button onclick="addCarrinho('P')">P</button>
+      <button onclick="addCarrinho('M')">M</button>
+      <button onclick="addCarrinho('G')">G</button>
+    </div>
+    <button class="fechar" onclick="fecharModalProduto()">Fechar</button>
+  </div>
+</div>
+
+<div id="modalPix" class="modal">
+  <div class="modal-content pix">
+    <h3>Pague com Pix</h3>
+    <div class="chave-pix">Chave Pix: 518.933.148-20</div>
+    <img id="qrPix" alt="QR Code Pix minimalista">
+    
+    <div id="avaliacao-pos-compra">
+      <h4>Deixe sua avaliação</h4>
+      <div class="estrelas">
+        <span data-value="1" class="estrela">&#9733;</span>
+        <span data-value="2" class="estrela">&#9733;</span>
+        <span data-value="3" class="estrela">&#9733;</span>
+        <span data-value="4" class="estrela">&#9733;</span>
+        <span data-value="5" class="estrela">&#9733;</span>
+      </div>
+      <textarea id="comentario" placeholder="Digite seu comentário..." rows="3"></textarea>
+      <button onclick="enviarAvaliacao()" class="loginBtn">Enviar Avaliação</button>
+    </div>
+    <button class="fechar" onclick="fecharPix()">Fechar</button>
+  </div>
+</div>
+
+<div id="modalLogin" class="modal">
+  <div class="modal-content">
+    <h3>Finalize sua compra</h3>
+    <input type="text" id="clienteNome" placeholder="Nome completo">
+<input type="text" id="clienteEndereco" placeholder="Endereço de entrega">
+<button class="loginBtn" onclick="enviarPedidoWhats()">Enviar pedido no WhatsApp</button>
+<button class="loginBtn pagarAgora" onclick="abrirPix()">Pagar agora</button>
+    <button class="fechar" onclick="fecharLogin()">Fechar</button>
+  </div>
+</div>
+
+</div>
+
+<div id="toast"></div>
+
+<footer class="footer">
+  <hr>
+  <p>Siga a RD Multimarcas</p>
+  <div class="socials">
+    <a href="https://wa.me/5511939449778" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="https://instagram.com/rd.multimarcas_oficial" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://tiktok.com/@rd.multimarcass" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+  </div>
+  <span>© 2026 RD Multimarcas</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
